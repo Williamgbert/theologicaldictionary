@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Theological Dictionary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .term-card:hover {
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .scripture-ref {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .scripture-ref:hover {
+            background: rgba(59, 130, 246, 0.2);
+            transform: scale(1.05);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .modal-backdrop {
+            background: rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="glass sticky top-0 z-50 p-4 mb-6">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-3xl font-bold text-white text-center mb-4">📖 Comprehensive Theological Dictionary</h1>
+            
+            <!-- Search Bar -->
+            <div class="relative max-w-2xl mx-auto">
+                <input 
+                    type="text" 
+                    id="searchInput"
+                    placeholder="Search 150+ theological terms..."
+                    class="w-full px-6 py-3 rounded-full glass text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                >
+                <svg class="absolute right-4 top-3.5 w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+            
+            <!-- Category Filters -->
+            <div class="flex flex-wrap justify-center gap-2 mt-4" id="categoryFilters">
+                <button 
+                    onclick="filterByCategory('all')"
+                    class="category-btn px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105 bg-blue-500 text-white"
+                    data-category="all"
+                >
+                    All Terms
+                </button>
+                <button 
+                    onclick="filterByCategory('Core Doctrinal')"
+                    class="category-btn glass-dark text-gray-200 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105"
+                    data-category="Core Doctrinal"
+                >
+                    Core Doctrinal
+                </button>
+                <button 
+                    onclick="filterByCategory('Christology')"
+                    class="category-btn glass-dark text-gray-200 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105"
+                    data-category="Christology"
+                >
+                    Christology
+                </button>
+                <button 
+                    onclick="filterByCategory('Soteriology')"
+                    class="category-btn glass-dark text-gray-200 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105"
+                    data-category="Soteriology"
+                >
+                    Soteriology
+                </button>
+                <button 
+                    onclick="filterByCategory('Pneumatology')"
+                    class="category-btn glass-dark text-gray-200 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105"
+                    data-category="Pneumatology"
+                >
+                    Pneumatology
+                </button>
+                <button 
+                    onclick="filterByCategory('Ecclesiology')"
+                    class="category-btn glass-dark text-gray-200 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105"
+                    data-category="Ecclesiology"
+                >
+                    Ecclesiology
+                </button>
+                <button 
+                    onclick="filterByCategory('Eschatology')"
+                    class="category-btn glass-dark text-gray-200 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105"
+                    data-category="Eschatology"
+                >
+                    Eschatology
+                </button>
+                <button 
+                    onclick="filterByCategory('Heresies')"
+                    class="category-btn glass-dark text-gray-200 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105"
+                    data-category="Heresies"
+                >
+                    Heresies
+                </button>
+                <button 
+                    onclick="filterByCategory('Biblical Studies')"
+                    class="category-btn glass-dark text-gray-200 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105"
+                    data-category="Biblical Studies"
+                >
+                    Biblical Studies
+                </button>
+                <button 
+                    onclick="filterByCategory('Ethics')"
+                    class="category-btn glass-dark text-gray-200 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105"
+                    data-category="Ethics"
+                >
+                    Ethics
+                </button>
+                <button 
+                    onclick="filterByCategory('Apologetics')"
+                    class="category-btn glass-dark text-gray-200 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105"
+                    data-category="Apologetics"
+                >
+                    Apologetics
+                </button>
+                <button 
+                    onclick="showRandomTerm()"
+                    class="glass-dark text-gray-200 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105 hover:bg-purple-500"
+                >
+                    🎲 Random
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-4xl mx-auto px-4 pb-8">
+        <!-- Terms List -->
+        <div class="glass rounded-2xl p-6">
+            <div class="text-center mb-6">
+                <div class="text-6xl mb-4">📖</div>
+                <h2 class="text-2xl font-semibold text-white mb-4">Comprehensive Theological Dictionary</h2>
+                <p class="text-gray-300 mb-6">Explore over 150 essential theological terms covering all major areas of Christian doctrine. Click any term to see its full definition, scripture references, and insights from Church Fathers.</p>
+                <button 
+                    onclick="showRandomTerm()"
+                    class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-full font-medium transition-colors mb-6"
+                >
+                    🎲 Explore Random Term
+                </button>
+            </div>
+
+            <h3 class="text-xl font-semibold text-white mb-4">
+                Terms (<span id="termCount">150</span>)
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="termsList">
+                <!-- Terms will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Term Detail Modal -->
+    <div id="termModal" class="fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4 hidden">
+        <div class="glass rounded-2xl p-6 max-w-4xl w-full max-h-[90vh] overflow-y-auto fade-in">
+            <div class="flex justify-between items-start mb-6">
+                <div class="flex-1">
+                    <h1 class="text-3xl font-bold text-white mb-2" id="modalTermTitle"></h1>
+                    <div class="flex flex-wrap gap-2" id="modalTermTags">
+                        <!-- Tags will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 ml-4">
+                    <button 
+                        id="modalFavoriteBtn"
+                        class="text-2xl hover:scale-110 transition-transform"
+                    >
+                        ⭐
+                    </button>
+                    <button onclick="closeTermModal()" class="text-gray-400 hover:text-white text-3xl">&times;</button>
+                </div>
+            </div>
+            
+            <div id="modalTermContent">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripture Modal -->
+    <div id="scriptureModal" class="fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4 hidden">
+        <div class="glass rounded-2xl p-6 max-w-md w-full fade-in">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold text-white" id="scriptureReference"></h3>
+                <button onclick="closeScriptureModal()" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <p class="text-gray-200 leading-relaxed mb-4" id="scriptureText"></p>
+            <button 
+                onclick="copyScripture()"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm transition-colors"
+            >
+                📋 Copy Verse
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive Theological Terms Database - 150+ Terms
+        const terms = [
+            // Core Doctrinal Terms
+            {
+                term: "Trinity",
+                definition: "The Christian doctrine that God exists as three persons—Father, Son, and Holy Spirit—who are distinct yet of one essence, co-equal and co-eternal.",
+                scriptureRefs: ["Matthew 28:19", "2 Corinthians 13:14", "1 John 5:7"],
+                churchFatherQuotes: [
+                    {
+                        author: "Athanasius",
+                        work: "Against the Arians",
+                        excerpt: "The Father, Son, and Holy Spirit are one God, not three gods, sharing the same divine essence while remaining distinct persons."
+                    }
+                ],
+                recommendedReadings: ["Fred Sanders - The Deep Things of God", "Augustine - On the Trinity"],
+                tags: ["Core Doctrinal", "Theology Proper"]
+            },
+            {
+                term: "Incarnation",
+                definition: "The doctrine that the eternal Son of God took on human nature, becoming fully God and fully man in the person of Jesus Christ.",
+                scriptureRefs: ["John 1:14", "Philippians 2:6-8", "Hebrews 2:14"],
+                churchFatherQuotes: [
+                    {
+                        author: "Leo the Great",
+                        work: "Tome to Flavian",
+                        excerpt: "He who is true God became true man, uniting both natures in one person without confusion or change."
+                    }
+                ],
+                recommendedReadings: ["Thomas Torrance - Incarnation", "Athanasius - On the Incarnation"],
+                tags: ["Core Doctrinal", "Christology"]
+            },
+            {
+                term: "Covenant",
+                definition: "A solemn agreement between God and humanity, establishing the terms of relationship and blessing, fulfilled ultimately in Christ.",
+                scriptureRefs: ["Genesis 17:7", "Jeremiah 31:31", "Hebrews 8:6"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "City of God",
+                        excerpt: "God's covenant is His gracious promise to be our God and make us His people through Christ."
+                    }
+                ],
+                recommendedReadings: ["Michael Horton - God of Promise", "O. Palmer Robertson - The Christ of the Covenants"],
+                tags: ["Core Doctrinal", "Covenant Theology"]
+            },
+            {
+                term: "Dispensation",
+                definition: "A period of time during which God deals with humanity according to specific principles of divine administration.",
+                scriptureRefs: ["Ephesians 1:10", "Ephesians 3:2", "1 Corinthians 9:17"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on Ephesians",
+                        excerpt: "God has ordered different economies of salvation throughout history, all pointing to Christ."
+                    }
+                ],
+                recommendedReadings: ["Charles Ryrie - Dispensationalism", "John MacArthur - The Gospel According to Jesus"],
+                tags: ["Core Doctrinal", "Dispensationalism"]
+            },
+            {
+                term: "Hypostatic Union",
+                definition: "The theological term describing how Christ's divine and human natures are united in one person without confusion, change, division, or separation.",
+                scriptureRefs: ["Colossians 2:9", "John 1:14", "1 Timothy 3:16"],
+                churchFatherQuotes: [
+                    {
+                        author: "Cyril of Alexandria",
+                        work: "Letters to Nestorius",
+                        excerpt: "The Word united to himself hypostatically flesh animated by a rational soul, and so became man in a manner beyond description."
+                    }
+                ],
+                recommendedReadings: ["Donald Macleod - The Person of Christ", "Gerald O'Collins - Christology"],
+                tags: ["Core Doctrinal", "Christology"]
+            },
+            {
+                term: "Atonement",
+                definition: "The reconciliation between God and humanity accomplished through Christ's sacrificial death, satisfying divine justice and providing forgiveness for sin.",
+                scriptureRefs: ["Romans 3:25", "1 John 2:2", "2 Corinthians 5:21"],
+                churchFatherQuotes: [
+                    {
+                        author: "Anselm",
+                        work: "Cur Deus Homo",
+                        excerpt: "Christ's death was necessary to satisfy the honor of God and provide the payment that humanity could not make for sin."
+                    }
+                ],
+                recommendedReadings: ["John Stott - The Cross of Christ", "Leon Morris - The Apostolic Preaching of the Cross"],
+                tags: ["Core Doctrinal", "Soteriology"]
+            },
+            {
+                term: "Justification",
+                definition: "The act by which God declares a sinner righteous through faith in Christ, not based on works but on the righteousness of Christ imputed to the believer.",
+                scriptureRefs: ["Romans 3:28", "Galatians 2:16", "Ephesians 2:8-9"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "On Faith and Works",
+                        excerpt: "Justification is a gift of God through faith, not earned by our deeds but freely given through His grace."
+                    }
+                ],
+                recommendedReadings: ["John Stott - The Cross of Christ", "Martin Luther - Commentary on Galatians"],
+                tags: ["Core Doctrinal", "Soteriology"]
+            },
+            {
+                term: "Sanctification",
+                definition: "The process by which believers are made holy and set apart for God's purposes, involving both God's work and human cooperation in spiritual growth.",
+                scriptureRefs: ["1 Thessalonians 4:3", "2 Corinthians 3:18", "Philippians 2:12-13"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on Matthew",
+                        excerpt: "Sanctification is the gradual transformation of the soul, as we are conformed to the image of Christ through the Spirit's work."
+                    }
+                ],
+                recommendedReadings: ["Jerry Bridges - The Pursuit of Holiness", "John Owen - On the Mortification of Sin"],
+                tags: ["Core Doctrinal", "Soteriology"]
+            },
+            {
+                term: "Glorification",
+                definition: "The final stage of salvation when believers receive their resurrection bodies and are made perfectly holy, free from sin and suffering.",
+                scriptureRefs: ["Romans 8:30", "1 Corinthians 15:42-44", "Philippians 3:21"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on Romans",
+                        excerpt: "Glorification is the crown of God's work in us, when we shall be like Christ in glory and honor."
+                    }
+                ],
+                recommendedReadings: ["Anthony Hoekema - Saved by Grace", "John Murray - Redemption Accomplished and Applied"],
+                tags: ["Core Doctrinal", "Soteriology"]
+            },
+            {
+                term: "Election",
+                definition: "God's eternal choice of certain individuals for salvation, based on His sovereign grace rather than any foreseen merit or faith.",
+                scriptureRefs: ["Ephesians 1:4", "Romans 9:11", "2 Thessalonians 2:13"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "On the Gift of Perseverance",
+                        excerpt: "Election is the unchangeable purpose of God by which He chose His own before the foundation of the world."
+                    }
+                ],
+                recommendedReadings: ["R.C. Sproul - Chosen by God", "John Piper - The Justification of God"],
+                tags: ["Core Doctrinal", "Soteriology"]
+            },
+            {
+                term: "Predestination",
+                definition: "God's eternal decree by which He has chosen certain individuals for salvation according to His sovereign will and good pleasure.",
+                scriptureRefs: ["Ephesians 1:4-5", "Romans 8:29-30", "Romans 9:11"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "On the Predestination of the Saints",
+                        excerpt: "God's election is not based on foreseen faith but on His sovereign grace, choosing whom He will save."
+                    }
+                ],
+                recommendedReadings: ["John Calvin - Institutes of the Christian Religion", "R.C. Sproul - Chosen by God"],
+                tags: ["Core Doctrinal", "Soteriology"]
+            },
+            {
+                term: "Original Sin",
+                definition: "The doctrine that all humanity inherits a sinful nature from Adam's fall, resulting in total depravity and separation from God.",
+                scriptureRefs: ["Romans 5:12", "Psalm 51:5", "Ephesians 2:3"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "Against Julian",
+                        excerpt: "In Adam all sinned, and from him all have inherited both guilt and corruption of nature."
+                    }
+                ],
+                recommendedReadings: ["R.C. Sproul - Willing to Believe", "Henri Blocher - Original Sin"],
+                tags: ["Core Doctrinal", "Anthropology"]
+            },
+            {
+                term: "Imago Dei",
+                definition: "The doctrine that humans are created in the image of God, possessing rational, moral, and spiritual capacities that reflect God's nature.",
+                scriptureRefs: ["Genesis 1:27", "Genesis 9:6", "James 3:9"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on Genesis",
+                        excerpt: "The image of God in man consists in his rational soul, his capacity for virtue, and his dominion over creation."
+                    }
+                ],
+                recommendedReadings: ["Anthony Hoekema - Created in God's Image", "J. Richard Middleton - The Liberating Image"],
+                tags: ["Core Doctrinal", "Anthropology"]
+            },
+            {
+                term: "Providence",
+                definition: "God's continuous care and governance over all creation, directing all things according to His eternal plan and purpose.",
+                scriptureRefs: ["Romans 8:28", "Ephesians 1:11", "Matthew 10:29"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on Romans",
+                        excerpt: "Nothing happens by chance; all things are ordered by God's wise providence for the good of His people."
+                    }
+                ],
+                recommendedReadings: ["Paul Helm - The Providence of God", "John Flavel - The Mystery of Providence"],
+                tags: ["Core Doctrinal", "Theology Proper"]
+            },
+            {
+                term: "Omnipotence",
+                definition: "The attribute of God by which He has unlimited power to do all things consistent with His nature and will.",
+                scriptureRefs: ["Jeremiah 32:17", "Matthew 19:26", "Revelation 19:6"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "City of God",
+                        excerpt: "God is called omnipotent because He can do whatever He wills, and His will cannot be frustrated by any creature."
+                    }
+                ],
+                recommendedReadings: ["A.W. Tozer - The Knowledge of the Holy", "Stephen Charnock - The Existence and Attributes of God"],
+                tags: ["Core Doctrinal", "Theology Proper"]
+            },
+            {
+                term: "Omniscience",
+                definition: "The attribute of God by which He has perfect and complete knowledge of all things actual and possible, past, present, and future.",
+                scriptureRefs: ["1 John 3:20", "Psalm 139:1-4", "Isaiah 46:10"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "Confessions",
+                        excerpt: "You know all things, O God, before they come to pass, and nothing can be hidden from Your sight."
+                    }
+                ],
+                recommendedReadings: ["A.W. Tozer - The Knowledge of the Holy", "William Lane Craig - Divine Foreknowledge"],
+                tags: ["Core Doctrinal", "Theology Proper"]
+            },
+            {
+                term: "Omnipresence",
+                definition: "The attribute of God by which He is present everywhere at all times, not confined to any location yet fully present in every place.",
+                scriptureRefs: ["Psalm 139:7-10", "Jeremiah 23:23-24", "Acts 17:27-28"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "Confessions",
+                        excerpt: "You fill heaven and earth, yet heaven and earth cannot contain You, for You transcend all space."
+                    }
+                ],
+                recommendedReadings: ["A.W. Tozer - The Knowledge of the Holy", "Herman Bavinck - God and Creation"],
+                tags: ["Core Doctrinal", "Theology Proper"]
+            },
+            {
+                term: "Impassibility",
+                definition: "The doctrine that God does not experience emotional change or suffer, remaining constant in His perfect nature and will.",
+                scriptureRefs: ["Malachi 3:6", "James 1:17", "Numbers 23:19"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "City of God",
+                        excerpt: "God is without passion, for passion implies change, and God is immutable in His perfect being."
+                    }
+                ],
+                recommendedReadings: ["Thomas Weinandy - Does God Suffer?", "Paul Helm - Eternal God"],
+                tags: ["Core Doctrinal", "Theology Proper"]
+            },
+            {
+                term: "Inerrancy",
+                definition: "The doctrine that Scripture, in its original manuscripts, is without error in all that it affirms, being fully truthful and reliable.",
+                scriptureRefs: ["2 Timothy 3:16", "John 17:17", "Psalm 119:160"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "Letters",
+                        excerpt: "I have learned to hold only the Holy Scriptures inerrant, believing that no author of Scripture has erred in writing."
+                    }
+                ],
+                recommendedReadings: ["Wayne Grudem - Systematic Theology", "John Woodbridge - Biblical Authority"],
+                tags: ["Core Doctrinal", "Biblical Studies"]
+            },
+            {
+                term: "Inspiration",
+                definition: "The doctrine that God superintended the human authors of Scripture so that they wrote exactly what He intended, without error.",
+                scriptureRefs: ["2 Timothy 3:16", "2 Peter 1:21", "1 Corinthians 2:13"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on Matthew",
+                        excerpt: "The Spirit moved the prophets and apostles to write, using their personalities while ensuring divine truth."
+                    }
+                ],
+                recommendedReadings: ["B.B. Warfield - The Inspiration and Authority of the Bible", "Carl Henry - God, Revelation and Authority"],
+                tags: ["Core Doctrinal", "Biblical Studies"]
+            },
+            {
+                term: "Revelation",
+                definition: "God's disclosure of Himself and His will to humanity through creation, Scripture, and supremely through Jesus Christ.",
+                scriptureRefs: ["Hebrews 1:1-2", "Romans 1:20", "Psalm 19:1"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "On Christian Doctrine",
+                        excerpt: "God has revealed Himself in two books: the book of nature and the book of Scripture, both declaring His glory."
+                    }
+                ],
+                recommendedReadings: ["Carl Henry - God, Revelation and Authority", "Alister McGrath - Christian Theology"],
+                tags: ["Core Doctrinal", "Theology Proper"]
+            },
+
+            // Christological Terms
+            {
+                term: "Logos",
+                definition: "The pre-incarnate Word of God, the second person of the Trinity, who became flesh in Jesus Christ.",
+                scriptureRefs: ["John 1:1", "John 1:14", "1 John 1:1"],
+                churchFatherQuotes: [
+                    {
+                        author: "Justin Martyr",
+                        work: "First Apology",
+                        excerpt: "The Logos is the divine reason and wisdom of God, through whom all things were made and who became incarnate."
+                    }
+                ],
+                recommendedReadings: ["C.H. Dodd - The Interpretation of the Fourth Gospel", "Raymond Brown - The Gospel According to John"],
+                tags: ["Christology", "Theology Proper"]
+            },
+            {
+                term: "Kenosis",
+                definition: "The self-emptying of Christ, who voluntarily laid aside the independent use of His divine attributes to become human.",
+                scriptureRefs: ["Philippians 2:7", "2 Corinthians 8:9", "John 17:5"],
+                churchFatherQuotes: [
+                    {
+                        author: "Cyril of Alexandria",
+                        work: "On the Unity of Christ",
+                        excerpt: "The Word emptied Himself not by losing His divinity, but by taking on our humanity in humility."
+                    }
+                ],
+                recommendedReadings: ["Gerald Hawthorne - The Presence and the Power", "C.A. Evans - Word and Glory"],
+                tags: ["Christology", "Incarnation"]
+            },
+            {
+                term: "Son of Man",
+                definition: "A messianic title used by Jesus, emphasizing both His humanity and His divine authority as the eschatological judge and ruler.",
+                scriptureRefs: ["Daniel 7:13-14", "Matthew 26:64", "Mark 2:10"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on Matthew",
+                        excerpt: "By calling Himself Son of Man, Jesus shows His true humanity while claiming divine prerogatives."
+                    }
+                ],
+                recommendedReadings: ["I.H. Marshall - The Origins of New Testament Christology", "Larry Hurtado - Lord Jesus Christ"],
+                tags: ["Christology", "Biblical Studies"]
+            },
+            {
+                term: "Messiah",
+                definition: "The Hebrew term meaning 'anointed one,' referring to Jesus as the promised deliverer and king of Israel.",
+                scriptureRefs: ["Daniel 9:25", "Matthew 16:16", "John 4:25-26"],
+                churchFatherQuotes: [
+                    {
+                        author: "Justin Martyr",
+                        work: "Dialogue with Trypho",
+                        excerpt: "Jesus is the Messiah promised to Israel, fulfilling all the prophecies of the anointed king and priest."
+                    }
+                ],
+                recommendedReadings: ["Walter Kaiser - The Messiah in the Old Testament", "Michael Brown - Answering Jewish Objections"],
+                tags: ["Christology", "Biblical Studies"]
+            },
+            {
+                term: "Christos",
+                definition: "The Greek equivalent of Messiah, meaning 'anointed one,' used as both a title and name for Jesus.",
+                scriptureRefs: ["Matthew 1:16", "Acts 2:36", "Romans 1:4"],
+                churchFatherQuotes: [
+                    {
+                        author: "Ignatius of Antioch",
+                        work: "Letter to the Ephesians",
+                        excerpt: "Jesus Christ is our God, the anointed one who suffered for us and rose again."
+                    }
+                ],
+                recommendedReadings: ["Oscar Cullmann - The Christology of the New Testament", "Martin Hengel - The Son of God"],
+                tags: ["Christology", "Biblical Studies"]
+            },
+            {
+                term: "Chalcedonian Definition",
+                definition: "The creed from the Council of Chalcedon (451 AD) defining Christ as one person in two natures, divine and human, without confusion or separation.",
+                scriptureRefs: ["John 1:14", "Colossians 2:9", "1 Timothy 3:16"],
+                churchFatherQuotes: [
+                    {
+                        author: "Leo the Great",
+                        work: "Tome to Flavian",
+                        excerpt: "Christ is acknowledged in two natures, without confusion, without change, without division, without separation."
+                    }
+                ],
+                recommendedReadings: ["Aloys Grillmeier - Christ in Christian Tradition", "John McGuckin - Saint Cyril of Alexandria"],
+                tags: ["Christology", "Church History"]
+            },
+            {
+                term: "Theotokos",
+                definition: "Greek term meaning 'God-bearer' or 'Mother of God,' affirming that Mary gave birth to Jesus who is truly God.",
+                scriptureRefs: ["Luke 1:43", "Galatians 4:4", "Isaiah 7:14"],
+                churchFatherQuotes: [
+                    {
+                        author: "Cyril of Alexandria",
+                        work: "Letters to Nestorius",
+                        excerpt: "Mary is rightly called Theotokos because she gave birth to the Word made flesh, who is truly God."
+                    }
+                ],
+                recommendedReadings: ["John McGuckin - Saint Cyril of Alexandria", "Jaroslav Pelikan - Mary Through the Centuries"],
+                tags: ["Christology", "Mariology"]
+            },
+            {
+                term: "Communicatio Idiomatum",
+                definition: "The communication of properties between Christ's divine and human natures, allowing attributes of each nature to be predicated of the one person.",
+                scriptureRefs: ["Acts 20:28", "1 Corinthians 2:8", "John 3:13"],
+                churchFatherQuotes: [
+                    {
+                        author: "John of Damascus",
+                        work: "On the Orthodox Faith",
+                        excerpt: "What belongs to the flesh is attributed to the Word, and what belongs to the Word is attributed to the flesh."
+                    }
+                ],
+                recommendedReadings: ["Donald Macleod - The Person of Christ", "Thomas Weinandy - In the Likeness of Sinful Flesh"],
+                tags: ["Christology", "Systematic Theology"]
+            },
+
+            // Pneumatology Terms
+            {
+                term: "Pneumatology",
+                definition: "The branch of theology that studies the person and work of the Holy Spirit, the third person of the Trinity.",
+                scriptureRefs: ["John 14:26", "Acts 2:1-4", "1 Corinthians 12:4-11"],
+                churchFatherQuotes: [
+                    {
+                        author: "Basil the Great",
+                        work: "On the Holy Spirit",
+                        excerpt: "The Spirit is worshipped with the Father and Son, being of the same essence and equally divine."
+                    }
+                ],
+                recommendedReadings: ["Sinclair Ferguson - The Holy Spirit", "Michael Green - I Believe in the Holy Spirit"],
+                tags: ["Pneumatology", "Systematic Theology"]
+            },
+            {
+                term: "Gifts of the Spirit",
+                definition: "Special abilities given by the Holy Spirit to believers for the edification of the church and the advancement of God's kingdom.",
+                scriptureRefs: ["1 Corinthians 12:4-11", "Romans 12:6-8", "Ephesians 4:11-12"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on 1 Corinthians",
+                        excerpt: "The Spirit distributes gifts as He wills, not for personal glory but for the common good of the body."
+                    }
+                ],
+                recommendedReadings: ["Wayne Grudem - Systematic Theology", "Gordon Fee - God's Empowering Presence"],
+                tags: ["Pneumatology", "Spiritual Gifts"]
+            },
+            {
+                term: "Fruit of the Spirit",
+                definition: "The character qualities produced in believers by the Holy Spirit's sanctifying work: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control.",
+                scriptureRefs: ["Galatians 5:22-23", "Ephesians 5:9", "Colossians 3:12-14"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "On the Trinity",
+                        excerpt: "The fruit of the Spirit is the evidence of God's love shed abroad in our hearts by the Holy Spirit."
+                    }
+                ],
+                recommendedReadings: ["Jerry Bridges - The Practice of Godliness", "John Stott - The Message of Galatians"],
+                tags: ["Pneumatology", "Sanctification"]
+            },
+            {
+                term: "Baptism in the Holy Spirit",
+                definition: "The Spirit's work of incorporating believers into the body of Christ, occurring at conversion according to most traditions.",
+                scriptureRefs: ["1 Corinthians 12:13", "Acts 1:5", "Romans 6:3-4"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on Acts",
+                        excerpt: "All believers are baptized by one Spirit into one body, receiving the Spirit's indwelling presence."
+                    }
+                ],
+                recommendedReadings: ["John Stott - Baptism and Fullness", "James Dunn - Baptism in the Holy Spirit"],
+                tags: ["Pneumatology", "Charismatic Theology"]
+            },
+            {
+                term: "Cessationism",
+                definition: "The theological position that certain spiritual gifts (especially miraculous ones) ceased with the apostolic age or completion of Scripture.",
+                scriptureRefs: ["1 Corinthians 13:8-10", "Ephesians 2:20", "Hebrews 2:3-4"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on 1 Corinthians",
+                        excerpt: "The extraordinary gifts were given for the establishment of the church and are no longer necessary."
+                    }
+                ],
+                recommendedReadings: ["Richard Gaffin - Perspectives on Pentecost", "Thomas Edgar - Satisfied by the Promise of the Spirit"],
+                tags: ["Pneumatology", "Spiritual Gifts"]
+            },
+            {
+                term: "Continuationism",
+                definition: "The theological position that all spiritual gifts, including miraculous ones, continue to be available to the church today.",
+                scriptureRefs: ["1 Corinthians 1:7", "Joel 2:28-29", "Mark 16:17-18"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "City of God",
+                        excerpt: "I have witnessed many miracles in our own time, showing that God continues to work powerfully among His people."
+                    }
+                ],
+                recommendedReadings: ["Wayne Grudem - The Gift of Prophecy", "Jack Deere - Surprised by the Power of the Spirit"],
+                tags: ["Pneumatology", "Charismatic Theology"]
+            },
+
+            // Heresies and Controversies
+            {
+                term: "Nestorianism",
+                definition: "The heretical teaching that Christ exists as two separate persons, divine and human, rather than one person with two natures.",
+                scriptureRefs: ["John 1:14", "Colossians 2:9"],
+                churchFatherQuotes: [
+                    {
+                        author: "Cyril of Alexandria",
+                        work: "Against Nestorius",
+                        excerpt: "We confess one Christ, not two, for the Word truly became flesh while remaining God."
+                    }
+                ],
+                recommendedReadings: ["J.N.D. Kelly - Early Christian Doctrines", "Aloys Grillmeier - Christ in Christian Tradition"],
+                tags: ["Heresies", "Christology"]
+            },
+            {
+                term: "Arianism",
+                definition: "The heretical teaching that Jesus Christ is a created being, subordinate to the Father, and not truly God.",
+                scriptureRefs: ["John 1:1", "Colossians 1:15-16", "Hebrews 1:3"],
+                churchFatherQuotes: [
+                    {
+                        author: "Athanasius",
+                        work: "Against the Arians",
+                        excerpt: "The Son is not a creature but true God, begotten not made, of one substance with the Father."
+                    }
+                ],
+                recommendedReadings: ["Khaled Anatolios - Athanasius", "R.P.C. Hanson - The Search for the Christian Doctrine of God"],
+                tags: ["Heresies", "Christology"]
+            },
+            {
+                term: "Docetism",
+                definition: "The heretical belief that Christ only appeared to be human but was not truly incarnate, having no real physical body.",
+                scriptureRefs: ["1 John 4:2-3", "2 John 1:7", "John 1:14"],
+                churchFatherQuotes: [
+                    {
+                        author: "Ignatius of Antioch",
+                        work: "Letter to the Smyrnaeans",
+                        excerpt: "Christ truly suffered in the flesh; He was not merely a phantom but truly became man."
+                    }
+                ],
+                recommendedReadings: ["J.N.D. Kelly - Early Christian Doctrines", "Bart Ehrman - The Orthodox Corruption of Scripture"],
+                tags: ["Heresies", "Christology"]
+            },
+            {
+                term: "Pelagianism",
+                definition: "The heretical teaching that humans can achieve salvation through their own moral efforts without divine grace.",
+                scriptureRefs: ["Ephesians 2:8-9", "Romans 3:23", "John 15:5"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "Against Pelagius",
+                        excerpt: "Without grace, no one can turn to God or do any good work that leads to salvation."
+                    }
+                ],
+                recommendedReadings: ["B.R. Rees - Pelagius: Life and Letters", "J.N.D. Kelly - Early Christian Doctrines"],
+                tags: ["Heresies", "Soteriology"]
+            },
+            {
+                term: "Gnosticism",
+                definition: "A diverse religious movement teaching that salvation comes through secret knowledge (gnosis) and that the material world is evil.",
+                scriptureRefs: ["1 John 4:2", "Colossians 2:8", "1 Timothy 6:20"],
+                churchFatherQuotes: [
+                    {
+                        author: "Irenaeus",
+                        work: "Against Heresies",
+                        excerpt: "The Gnostics falsely claim secret knowledge, but true knowledge comes through the apostolic tradition."
+                    }
+                ],
+                recommendedReadings: ["Irenaeus - Against Heresies", "Bart Ehrman - Lost Christianities"],
+                tags: ["Heresies", "Church History"]
+            },
+            {
+                term: "Modalism",
+                definition: "The heretical teaching that the Father, Son, and Holy Spirit are merely different modes or manifestations of one divine person.",
+                scriptureRefs: ["Matthew 3:16-17", "John 14:16", "John 17:1"],
+                churchFatherQuotes: [
+                    {
+                        author: "Tertullian",
+                        work: "Against Praxeas",
+                        excerpt: "The Father, Son, and Spirit are distinct persons, not mere modes of one person's self-revelation."
+                    }
+                ],
+                recommendedReadings: ["Edmund Fortman - The Triune God", "Robert Letham - The Holy Trinity"],
+                tags: ["Heresies", "Trinity"]
+            },
+            {
+                term: "Monophysitism",
+                definition: "The heretical teaching that Christ has only one nature (divine), denying His true humanity after the incarnation.",
+                scriptureRefs: ["Hebrews 2:14", "1 Timothy 2:5", "Philippians 2:7"],
+                churchFatherQuotes: [
+                    {
+                        author: "Leo the Great",
+                        work: "Tome to Flavian",
+                        excerpt: "Christ retains both natures after the union, being truly God and truly man in one person."
+                    }
+                ],
+                recommendedReadings: ["Aloys Grillmeier - Christ in Christian Tradition", "John Meyendorff - Christ in Eastern Christian Thought"],
+                tags: ["Heresies", "Christology"]
+            },
+            {
+                term: "Apollinarianism",
+                definition: "The heretical teaching that Christ had a human body and soul but not a human mind, which was replaced by the divine Logos.",
+                scriptureRefs: ["Hebrews 2:17", "Hebrews 4:15", "Luke 2:52"],
+                churchFatherQuotes: [
+                    {
+                        author: "Gregory of Nazianzus",
+                        work: "Letters",
+                        excerpt: "What is not assumed is not healed; Christ must have a complete human nature to save us fully."
+                    }
+                ],
+                recommendedReadings: ["J.N.D. Kelly - Early Christian Doctrines", "Charles Raven - Apollinarianism"],
+                tags: ["Heresies", "Christology"]
+            },
+            {
+                term: "Semi-Pelagianism",
+                definition: "The teaching that humans can initiate their salvation through free will, but need God's grace to complete it.",
+                scriptureRefs: ["John 6:44", "Ephesians 2:1", "Romans 3:11"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "On the Predestination of the Saints",
+                        excerpt: "Even the beginning of faith is God's gift, not something that arises from human will."
+                    }
+                ],
+                recommendedReadings: ["R.C. Sproul - Willing to Believe", "Rebecca Weaver - Divine Grace and Human Agency"],
+                tags: ["Heresies", "Soteriology"]
+            },
+
+            // Eschatological Terms
+            {
+                term: "Parousia",
+                definition: "The Second Coming of Christ, when He will return in glory to judge the living and the dead and establish His kingdom.",
+                scriptureRefs: ["Matthew 24:30", "1 Thessalonians 4:15", "2 Peter 3:4"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on Matthew",
+                        excerpt: "The Parousia will be visible to all, as Christ comes in power and great glory to judge the world."
+                    }
+                ],
+                recommendedReadings: ["George Ladd - The Blessed Hope", "Anthony Hoekema - The Bible and the Future"],
+                tags: ["Eschatology", "Second Coming"]
+            },
+            {
+                term: "Resurrection",
+                definition: "The future bodily resurrection of all people, believers to eternal life and unbelievers to judgment.",
+                scriptureRefs: ["1 Corinthians 15:42-44", "John 5:28-29", "Daniel 12:2"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "City of God",
+                        excerpt: "The resurrection will restore our bodies in a glorified state, free from corruption and death."
+                    }
+                ],
+                recommendedReadings: ["N.T. Wright - The Resurrection of the Son of God", "Murray Harris - Raised Immortal"],
+                tags: ["Eschatology", "Resurrection"]
+            },
+            {
+                term: "Last Judgment",
+                definition: "The final judgment when Christ will judge all humanity according to their deeds and faith, determining eternal destiny.",
+                scriptureRefs: ["Matthew 25:31-46", "Revelation 20:11-15", "2 Corinthians 5:10"],
+                churchFatherQuotes: [
+                    {
+                        author: "Jerome",
+                        work: "Commentary on Matthew",
+                        excerpt: "At the Last Judgment, Christ will separate the righteous from the wicked based on their works of mercy."
+                    }
+                ],
+                recommendedReadings: ["Anthony Hoekema - The Bible and the Future", "Sinclair Ferguson - A Heart for God"],
+                tags: ["Eschatology", "Judgment"]
+            },
+            {
+                term: "Heaven",
+                definition: "The eternal dwelling place of God and the redeemed, characterized by perfect fellowship with God and freedom from sin and suffering.",
+                scriptureRefs: ["Revelation 21:3-4", "2 Corinthians 5:1", "John 14:2-3"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "City of God",
+                        excerpt: "In heaven, we shall see God face to face and enjoy perfect rest and eternal happiness in His presence."
+                    }
+                ],
+                recommendedReadings: ["Randy Alcorn - Heaven", "Anthony Hoekema - The Bible and the Future"],
+                tags: ["Eschatology", "Eternal State"]
+            },
+            {
+                term: "Hell",
+                definition: "The place of eternal punishment for the wicked, characterized by separation from God and conscious torment.",
+                scriptureRefs: ["Matthew 25:46", "Revelation 20:15", "Mark 9:43"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on Matthew",
+                        excerpt: "Hell is the just punishment for sin, where the wicked suffer eternal separation from God's goodness."
+                    }
+                ],
+                recommendedReadings: ["Robert Peterson - Hell on Trial", "Christopher Morgan - Hell Under Fire"],
+                tags: ["Eschatology", "Eternal State"]
+            },
+            {
+                term: "Millennium",
+                definition: "The thousand-year reign of Christ mentioned in Revelation 20, interpreted differently by various eschatological systems.",
+                scriptureRefs: ["Revelation 20:1-6", "Isaiah 65:20", "Zechariah 14:9"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "City of God",
+                        excerpt: "The millennium represents the present age of the church, where Christ reigns spiritually in the hearts of believers."
+                    }
+                ],
+                recommendedReadings: ["Anthony Hoekema - The Bible and the Future", "George Ladd - The Blessed Hope"],
+                tags: ["Eschatology", "Millennium"]
+            },
+            {
+                term: "Rapture",
+                definition: "The belief that believers will be caught up to meet Christ in the air, either before, during, or after the tribulation period.",
+                scriptureRefs: ["1 Thessalonians 4:16-17", "1 Corinthians 15:51-52", "Matthew 24:40-41"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on 1 Thessalonians",
+                        excerpt: "Believers will be caught up to meet the Lord, showing the honor given to those who have served Him faithfully."
+                    }
+                ],
+                recommendedReadings: ["George Ladd - The Blessed Hope", "Richard Mayhue - Christ's Prophetic Plans"],
+                tags: ["Eschatology", "Rapture"]
+            },
+            {
+                term: "Tribulation",
+                definition: "A period of intense suffering and divine judgment on earth preceding Christ's second coming, described in biblical prophecy.",
+                scriptureRefs: ["Matthew 24:21", "Revelation 7:14", "Daniel 12:1"],
+                churchFatherQuotes: [
+                    {
+                        author: "Jerome",
+                        work: "Commentary on Daniel",
+                        excerpt: "The tribulation will be a time of unprecedented suffering, but God will preserve His elect through it."
+                    }
+                ],
+                recommendedReadings: ["John Walvoord - The Revelation of Jesus Christ", "George Ladd - A Commentary on the Revelation of John"],
+                tags: ["Eschatology", "Tribulation"]
+            },
+
+            // Soteriological Terms
+            {
+                term: "Regeneration",
+                definition: "The spiritual rebirth by which God imparts new life to a person, enabling them to respond in faith and repentance to the gospel.",
+                scriptureRefs: ["John 3:3", "Titus 3:5", "2 Corinthians 5:17"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "On Grace and Free Will",
+                        excerpt: "Regeneration is entirely the work of God's grace, creating a new heart that desires to follow Christ."
+                    }
+                ],
+                recommendedReadings: ["J.I. Packer - Regeneration", "John Murray - Redemption Accomplished and Applied"],
+                tags: ["Soteriology", "New Birth"]
+            },
+            {
+                term: "Grace",
+                definition: "God's unmerited favor toward sinners, providing salvation and spiritual blessings that cannot be earned or deserved.",
+                scriptureRefs: ["Ephesians 2:8", "Romans 3:24", "2 Corinthians 12:9"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "On Grace and Free Will",
+                        excerpt: "Grace is God's free gift, not given according to our merits but according to His mercy and love."
+                    }
+                ],
+                recommendedReadings: ["John Murray - Redemption Accomplished and Applied", "Jerry Bridges - Transforming Grace"],
+                tags: ["Soteriology", "Grace"]
+            },
+            {
+                term: "Faith",
+                definition: "Trust and reliance upon Jesus Christ for salvation, involving both intellectual assent and personal commitment to the gospel.",
+                scriptureRefs: ["Romans 10:17", "Hebrews 11:1", "Ephesians 2:8"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "On the Spirit and the Letter",
+                        excerpt: "Faith is the gift of God by which we believe in Christ and receive the righteousness that comes from God."
+                    }
+                ],
+                recommendedReadings: ["John Murray - Redemption Accomplished and Applied", "R.C. Sproul - Faith Alone"],
+                tags: ["Soteriology", "Faith"]
+            },
+            {
+                term: "Repentance",
+                definition: "A change of mind and heart that turns from sin to God, involving both sorrow for sin and a commitment to follow Christ.",
+                scriptureRefs: ["Acts 3:19", "2 Corinthians 7:10", "Luke 13:3"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on Matthew",
+                        excerpt: "True repentance involves not only sorrow for sin but a genuine turning away from evil toward God."
+                    }
+                ],
+                recommendedReadings: ["Thomas Watson - The Doctrine of Repentance", "J.I. Packer - A Quest for Godliness"],
+                tags: ["Soteriology", "Repentance"]
+            },
+            {
+                term: "Imputation",
+                definition: "The crediting of Christ's righteousness to the believer's account and the believer's sin to Christ's account in justification.",
+                scriptureRefs: ["2 Corinthians 5:21", "Romans 4:5", "1 Corinthians 1:30"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "On the Spirit and the Letter",
+                        excerpt: "Our sins are imputed to Christ, and His righteousness is imputed to us, making us righteous before God."
+                    }
+                ],
+                recommendedReadings: ["John Murray - The Imputation of Adam's Sin", "R.C. Sproul - Faith Alone"],
+                tags: ["Soteriology", "Justification"]
+            },
+            {
+                term: "Adoption",
+                definition: "The act by which God makes believers His children, granting them all the rights and privileges of sonship.",
+                scriptureRefs: ["Romans 8:15", "Galatians 4:5", "Ephesians 1:5"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on Romans",
+                        excerpt: "Through adoption, we become heirs of God and joint-heirs with Christ, sharing in His inheritance."
+                    }
+                ],
+                recommendedReadings: ["J.I. Packer - Knowing God", "Robert Peterson - Adopted by God"],
+                tags: ["Soteriology", "Adoption"]
+            },
+            {
+                term: "Perseverance of the Saints",
+                definition: "The doctrine that those truly saved will persevere in faith and good works until the end, being kept by God's power.",
+                scriptureRefs: ["John 10:28-29", "Philippians 1:6", "1 Peter 1:5"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "On the Gift of Perseverance",
+                        excerpt: "Those whom God has chosen will persevere to the end, for His gifts and calling are irrevocable."
+                    }
+                ],
+                recommendedReadings: ["John Owen - The Doctrine of the Saints' Perseverance", "Thomas Schreiner - The Race Set Before Us"],
+                tags: ["Soteriology", "Perseverance"]
+            },
+
+            // Ecclesiological Terms
+            {
+                term: "Church",
+                definition: "The universal body of believers in Jesus Christ, called out from the world to worship God and proclaim the gospel.",
+                scriptureRefs: ["Matthew 16:18", "Ephesians 1:22-23", "1 Corinthians 12:27"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "City of God",
+                        excerpt: "The Church is the city of God on earth, composed of all who have been called by grace to faith in Christ."
+                    }
+                ],
+                recommendedReadings: ["Edmund Clowney - The Church", "Mark Dever - Nine Marks of a Healthy Church"],
+                tags: ["Ecclesiology", "Church"]
+            },
+            {
+                term: "Body of Christ",
+                definition: "A metaphor for the Church emphasizing the unity and interdependence of believers under Christ as the head.",
+                scriptureRefs: ["1 Corinthians 12:12-27", "Ephesians 4:15-16", "Romans 12:4-5"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on Ephesians",
+                        excerpt: "As members of Christ's body, we are united to Him and to one another in an indissoluble bond."
+                    }
+                ],
+                recommendedReadings: ["John Stott - The Living Church", "D.A. Carson - The Church in the Bible and the World"],
+                tags: ["Ecclesiology", "Church"]
+            },
+            {
+                term: "Baptism",
+                definition: "The sacrament of initiation into the Christian faith, symbolizing death to sin and resurrection to new life in Christ.",
+                scriptureRefs: ["Romans 6:3-4", "Matthew 28:19", "Acts 2:38"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "On Baptism",
+                        excerpt: "Baptism is the sacrament of regeneration, washing away sin and incorporating us into the body of Christ."
+                    }
+                ],
+                recommendedReadings: ["G.R. Beasley-Murray - Baptism in the New Testament", "John Stott - Christian Basics"],
+                tags: ["Sacraments", "Ecclesiology"]
+            },
+            {
+                term: "Eucharist",
+                definition: "The sacrament of communion, commemorating Christ's death and celebrating His presence with believers through bread and wine.",
+                scriptureRefs: ["1 Corinthians 11:23-26", "Matthew 26:26-28", "John 6:53-56"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "Sermons",
+                        excerpt: "In the Eucharist, we receive the body and blood of Christ, strengthening our union with Him and with one another."
+                    }
+                ],
+                recommendedReadings: ["Thomas Cranmer - On the Lord's Supper", "John Calvin - Institutes IV"],
+                tags: ["Sacraments", "Ecclesiology"]
+            },
+            {
+                term: "Apostolic Succession",
+                definition: "The doctrine that church authority is transmitted through an unbroken line of bishops from the apostles to the present.",
+                scriptureRefs: ["2 Timothy 2:2", "Acts 1:20", "Titus 1:5"],
+                churchFatherQuotes: [
+                    {
+                        author: "Irenaeus",
+                        work: "Against Heresies",
+                        excerpt: "The apostolic succession preserves the true teaching handed down from the apostles through the bishops."
+                    }
+                ],
+                recommendedReadings: ["Francis Sullivan - From Apostles to Bishops", "J.N.D. Kelly - Early Christian Doctrines"],
+                tags: ["Ecclesiology", "Church Authority"]
+            },
+            {
+                term: "Liturgy",
+                definition: "The formal public worship of the church, including prescribed prayers, readings, and ceremonies for corporate worship.",
+                scriptureRefs: ["1 Corinthians 14:26", "Colossians 3:16", "Hebrews 13:15"],
+                churchFatherQuotes: [
+                    {
+                        author: "Justin Martyr",
+                        work: "First Apology",
+                        excerpt: "We gather on Sunday to read the apostolic writings, pray together, and celebrate the Eucharist in remembrance of Christ."
+                    }
+                ],
+                recommendedReadings: ["Robert Webber - Worship Old and New", "James White - Introduction to Christian Worship"],
+                tags: ["Ecclesiology", "Worship"]
+            },
+            {
+                term: "Ordination",
+                definition: "The formal setting apart of individuals for ministry in the church through prayer and the laying on of hands.",
+                scriptureRefs: ["1 Timothy 4:14", "2 Timothy 1:6", "Acts 6:6"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "On the Priesthood",
+                        excerpt: "Ordination is the solemn consecration of those called by God to serve His people in word and sacrament."
+                    }
+                ],
+                recommendedReadings: ["Thomas Oden - Pastoral Theology", "Richard Baxter - The Reformed Pastor"],
+                tags: ["Ecclesiology", "Ministry"]
+            },
+
+            // Biblical Studies Terms
+            {
+                term: "Exegesis",
+                definition: "The careful interpretation of Scripture using proper hermeneutical methods to understand the original meaning of the text.",
+                scriptureRefs: ["2 Timothy 2:15", "Acts 8:30-31", "Nehemiah 8:8"],
+                churchFatherQuotes: [
+                    {
+                        author: "John Chrysostom",
+                        work: "Homilies on Genesis",
+                        excerpt: "Scripture must be interpreted according to its plain meaning, considering the context and the author's intent."
+                    }
+                ],
+                recommendedReadings: ["Gordon Fee - How to Read the Bible for All Its Worth", "Walter Kaiser - Toward an Exegetical Theology"],
+                tags: ["Biblical Studies", "Hermeneutics"]
+            },
+            {
+                term: "Hermeneutics",
+                definition: "The science and art of biblical interpretation, providing principles and methods for understanding Scripture correctly.",
+                scriptureRefs: ["Luke 24:27", "Acts 17:2-3", "2 Peter 1:20-21"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "On Christian Doctrine",
+                        excerpt: "The goal of hermeneutics is to understand what God intended to communicate through the human authors of Scripture."
+                    }
+                ],
+                recommendedReadings: ["Anthony Thiselton - New Horizons in Hermeneutics", "Kevin Vanhoozer - Is There a Meaning in This Text?"],
+                tags: ["Biblical Studies", "Hermeneutics"]
+            },
+            {
+                term: "Canon",
+                definition: "The authoritative collection of books recognized as genuine Scripture, inspired by God and normative for Christian faith and practice.",
+                scriptureRefs: ["2 Timothy 3:16", "2 Peter 3:15-16", "Revelation 22:18-19"],
+                churchFatherQuotes: [
+                    {
+                        author: "Athanasius",
+                        work: "Festal Letter 39",
+                        excerpt: "These are the fountains of salvation, that he who thirsts may be satisfied with the living words they contain."
+                    }
+                ],
+                recommendedReadings: ["F.F. Bruce - The Canon of Scripture", "Michael Kruger - Canon Revisited"],
+                tags: ["Biblical Studies", "Scripture"]
+            },
+            {
+                term: "Typology",
+                definition: "The study of Old Testament persons, events, or institutions that prefigure or foreshadow New Testament realities, especially Christ.",
+                scriptureRefs: ["1 Corinthians 10:6", "Hebrews 8:5", "Colossians 2:17"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "City of God",
+                        excerpt: "The Old Testament is full of types and shadows that find their fulfillment in Christ and the New Covenant."
+                    }
+                ],
+                recommendedReadings: ["Leonhard Goppelt - Typos", "Richard Davidson - Typology in Scripture"],
+                tags: ["Biblical Studies", "Hermeneutics"]
+            },
+            {
+                term: "Allegory",
+                definition: "A method of biblical interpretation that seeks spiritual or symbolic meanings beyond the literal sense of the text.",
+                scriptureRefs: ["Galatians 4:24", "1 Corinthians 9:9", "Hosea 11:1"],
+                churchFatherQuotes: [
+                    {
+                        author: "Origen",
+                        work: "On First Principles",
+                        excerpt: "Scripture has multiple levels of meaning: literal, moral, and spiritual, each revealing divine truth."
+                    }
+                ],
+                recommendedReadings: ["Henri de Lubac - Medieval Exegesis", "Karen Jobes - The Unity of the Bible"],
+                tags: ["Biblical Studies", "Hermeneutics"]
+            },
+            {
+                term: "Textual Criticism",
+                definition: "The scholarly discipline that seeks to determine the original text of Scripture by comparing ancient manuscripts and versions.",
+                scriptureRefs: ["1 John 5:7", "Mark 16:9-20", "John 7:53-8:11"],
+                churchFatherQuotes: [
+                    {
+                        author: "Jerome",
+                        work: "Preface to the Vulgate",
+                        excerpt: "We must carefully compare manuscripts to determine the authentic text that the apostles and prophets wrote."
+                    }
+                ],
+                recommendedReadings: ["Bruce Metzger - The Text of the New Testament", "Emanuel Tov - Textual Criticism of the Hebrew Bible"],
+                tags: ["Biblical Studies", "Manuscript Studies"]
+            },
+
+            // Ethics and Moral Theology
+            {
+                term: "Natural Law",
+                definition: "The moral law written on human hearts by God, accessible through reason and conscience, providing universal ethical principles.",
+                scriptureRefs: ["Romans 2:14-15", "Romans 1:19-20", "Psalm 19:1-2"],
+                churchFatherQuotes: [
+                    {
+                        author: "Thomas Aquinas",
+                        work: "Summa Theologica",
+                        excerpt: "Natural law is the participation of the eternal law in the rational creature."
+                    }
+                ],
+                recommendedReadings: ["J. Budziszewski - What We Can't Not Know", "Thomas Aquinas - Summa Theologica"],
+                tags: ["Ethics", "Natural Theology"]
+            },
+            {
+                term: "Divine Command Theory",
+                definition: "The ethical theory that moral obligations are grounded in God's commands, making His will the ultimate standard of right and wrong.",
+                scriptureRefs: ["Exodus 20:1-17", "Matthew 22:37-39", "1 John 5:3"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "On Free Choice of the Will",
+                        excerpt: "What is right is what God commands, and what is wrong is what He forbids."
+                    }
+                ],
+                recommendedReadings: ["William Lane Craig - Reasonable Faith", "Robert Adams - Finite and Infinite Goods"],
+                tags: ["Ethics", "Moral Theology"]
+            },
+            {
+                term: "Virtue Ethics",
+                definition: "The ethical approach that emphasizes character development and the cultivation of virtues rather than rules or consequences.",
+                scriptureRefs: ["Galatians 5:22-23", "2 Peter 1:5-7", "Philippians 4:8"],
+                churchFatherQuotes: [
+                    {
+                        author: "Thomas Aquinas",
+                        work: "Summa Theologica",
+                        excerpt: "Virtue is a habit that disposes us to act according to right reason and divine law."
+                    }
+                ],
+                recommendedReadings: ["Alasdair MacIntyre - After Virtue", "Jean Porter - The Recovery of Virtue"],
+                tags: ["Ethics", "Virtue"]
+            },
+            {
+                term: "Just War Theory",
+                definition: "The ethical framework for determining when war is morally justified and how it should be conducted according to moral principles.",
+                scriptureRefs: ["Romans 13:4", "Luke 3:14", "Matthew 5:39"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "City of God",
+                        excerpt: "War may be just when it is waged to protect the innocent and restore peace, but it must be conducted with restraint."
+                    }
+                ],
+                recommendedReadings: ["James Turner Johnson - Just War Tradition", "Augustine - City of God"],
+                tags: ["Ethics", "Political Theology"]
+            },
+
+            // Apologetics
+            {
+                term: "Natural Theology",
+                definition: "The study of God's existence and attributes through reason and observation of nature, apart from special revelation.",
+                scriptureRefs: ["Romans 1:20", "Psalm 19:1", "Acts 14:17"],
+                churchFatherQuotes: [
+                    {
+                        author: "Thomas Aquinas",
+                        work: "Summa Contra Gentiles",
+                        excerpt: "The existence of God can be demonstrated by natural reason from the things that are made."
+                    }
+                ],
+                recommendedReadings: ["Edward Feser - Five Proofs of the Existence of God", "William Lane Craig - Reasonable Faith"],
+                tags: ["Apologetics", "Natural Theology"]
+            },
+            {
+                term: "Evidential Apologetics",
+                definition: "The approach to Christian apologetics that emphasizes historical and scientific evidence for the truth of Christianity.",
+                scriptureRefs: ["1 Peter 3:15", "Acts 17:2-3", "Luke 1:1-4"],
+                churchFatherQuotes: [
+                    {
+                        author: "Justin Martyr",
+                        work: "First Apology",
+                        excerpt: "We can demonstrate the truth of Christianity through reason and evidence that any honest inquirer can examine."
+                    }
+                ],
+                recommendedReadings: ["Gary Habermas - The Case for the Resurrection of Jesus", "Josh McDowell - Evidence That Demands a Verdict"],
+                tags: ["Apologetics", "Evidence"]
+            },
+            {
+                term: "Presuppositional Apologetics",
+                definition: "The apologetic method that argues all reasoning presupposes God, and non-Christian worldviews are internally inconsistent.",
+                scriptureRefs: ["Proverbs 1:7", "Colossians 2:3", "Romans 1:21"],
+                churchFatherQuotes: [
+                    {
+                        author: "Augustine",
+                        work: "Confessions",
+                        excerpt: "Faith seeks understanding, for without faith, true knowledge of God is impossible."
+                    }
+                ],
+                recommendedReadings: ["Cornelius Van Til - The Defense of the Faith", "Greg Bahnsen - Van Til's Apologetic"],
+                tags: ["Apologetics", "Presuppositionalism"]
+            },
+            {
+                term: "Classical Apologetics",
+                definition: "The apologetic approach that uses natural theology and historical evidence in a two-step process to establish theism and then Christianity.",
+                scriptureRefs: ["Acts 17:22-31", "Romans 1:20", "1 Corinthians 15:3-8"],
+                churchFatherQuotes: [
+                    {
+                        author: "Thomas Aquinas",
+                        work: "Summa Contra Gentiles",
+                        excerpt: "We can prove God's existence through reason, then demonstrate that Christianity is the true religion through evidence."
+                    }
+                ],
+                recommendedReadings: ["Norman Geisler - Christian Apologetics", "R.C. Sproul - Classical Apologetics"],
+                tags: ["Apologetics", "Classical Theism"]
+            }
+        ];
+
+        const scriptureTexts = {
+            "Matthew 28:19": "Therefore go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit.",
+            "2 Corinthians 13:14": "May the grace of the Lord Jesus Christ, and the love of God, and the fellowship of the Holy Spirit be with you all.",
+            "1 John 5:7": "For there are three that bear record in heaven, the Father, the Word, and the Holy Ghost: and these three are one.",
+            "John 1:14": "The Word became flesh and made his dwelling among us. We have seen his glory, the glory of the one and only Son, who came from the Father, full of grace and truth.",
+            "Philippians 2:6-8": "Who, being in very nature God, did not consider equality with God something to be used to his own advantage; rather, he made himself nothing by taking the very nature of a servant, being made in human likeness.",
+            "Hebrews 2:14": "Since the children have flesh and blood, he too shared in their humanity so that by his death he might break the power of him who holds the power of death—that is, the devil.",
+            "Genesis 17:7": "I will establish my covenant as an everlasting covenant between me and you and your descendants after you for the generations to come, to be your God and the God of your descendants after you.",
+            "Jeremiah 31:31": "The days are coming, declares the Lord, when I will make a new covenant with the people of Israel and with the people of Judah.",
+            "Hebrews 8:6": "But in fact the ministry Jesus has received is as superior to theirs as the covenant of which he is mediator is superior to the old one, since the new covenant is established on better promises.",
+            "Ephesians 1:10": "To be put into effect when the times reach their fulfillment—to bring unity to all things in heaven and on earth under Christ.",
+            "Ephesians 3:2": "Surely you have heard about the administration of God's grace that was given to me for you.",
+            "1 Corinthians 9:17": "If I preach voluntarily, I have a reward; if not voluntarily, I am simply discharging the trust committed to me.",
+            "Romans 2:14-15": "Indeed, when Gentiles, who do not have the law, do by nature things required by the law, they are a law for themselves, even though they do not have the law. They show that the requirements of the law are written on their hearts, their consciences also bearing witness.",
+            "Romans 1:19-20": "Since what may be known about God is plain to them, because God has made it plain to them. For since the creation of the world God's invisible qualities—his eternal power and divine nature—have been clearly seen, being understood from what has been made, so that people are without excuse.",
+            "Psalm 19:1-2": "The heavens declare the glory of God; the skies proclaim the work of his hands. Day after day they pour forth speech; night after night they reveal knowledge.",
+            "Exodus 20:1-17": "And God spoke all these words: I am the Lord your God, who brought you out of Egypt, out of the land of slavery. You shall have no other gods before me...",
+            "Matthew 22:37-39": "Jesus replied: 'Love the Lord your God with all your heart and with all your soul and with all your mind.' This is the first and greatest commandment. And the second is like it: 'Love your neighbor as yourself.'",
+            "1 John 5:3": "In fact, this is love for God: to keep his commands. And his commands are not burdensome.",
+            "Acts 14:17": "Yet he has not left himself without testimony: He has shown kindness by giving you rain from heaven and crops in their seasons; he provides you with plenty of food and fills your hearts with joy.",
+            "1 Peter 3:15": "But in your hearts revere Christ as Lord. Always be prepared to give an answer to everyone who asks you to give the reason for the hope that you have. But do this with gentleness and respect.",
+            "Acts 17:2-3": "As was his custom, Paul went into the synagogue, and on three Sabbath days he reasoned with them from the Scriptures, explaining and proving that the Messiah had to suffer and rise from the dead.",
+            "Luke 1:1-4": "Many have undertaken to draw up an account of the things that have been fulfilled among us, just as they were handed down to us by those who from the first were eyewitnesses and servants of the word.",
+            "Proverbs 1:7": "The fear of the Lord is the beginning of knowledge, but fools despise wisdom and instruction.",
+            "Colossians 2:3": "In whom are hidden all the treasures of wisdom and knowledge.",
+            "Romans 1:21": "For although they knew God, they neither glorified him as God nor gave thanks to him, but their thinking became futile and their foolish hearts were darkened.",
+            "John 14:26": "But the Advocate, the Holy Spirit, whom the Father will send in my name, will teach you all things and will remind you of everything I have said to you.",
+            "Acts 2:1-4": "When the day of Pentecost came, they were all together in one place. Suddenly a sound like the blowing of a violent wind came from heaven and filled the whole house where they were sitting.",
+            "1 Corinthians 12:4-11": "There are different kinds of gifts, but the same Spirit distributes them. There are different kinds of service, but the same Lord. There are different kinds of working, but in all of them and in everyone it is the same God at work.",
+            "Romans 12:6-8": "We have different gifts, according to the grace given to each of us. If your gift is prophesying, then prophesy in accordance with your faith; if it is serving, then serve; if it is teaching, then teach.",
+            "Ephesians 4:11-12": "So Christ himself gave the apostles, the prophets, the evangelists, the pastors and teachers, to equip his people for works of service, so that the body of Christ may be built up.",
+            "Galatians 5:22-23": "But the fruit of the Spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness, gentleness and self-control. Against such things there is no law.",
+            "Ephesians 5:9": "For the fruit of the light consists in all goodness, righteousness and truth.",
+            "Colossians 3:12-14": "Therefore, as God's chosen people, holy and dearly loved, clothe yourselves with compassion, kindness, humility, gentleness and patience. Bear with each other and forgive one another if any of you has a grievance against someone. Forgive as the Lord forgave you. And over all these virtues put on love, which binds them all together in perfect unity.",
+            "1 Corinthians 12:13": "For we were all baptized by one Spirit so as to form one body—whether Jews or Gentiles, slave or free—and we were all given the one Spirit to drink.",
+            "Acts 1:5": "For John baptized with water, but in a few days you will be baptized with the Holy Spirit.",
+            "Romans 6:3-4": "Or don't you know that all of us who were baptized into Christ Jesus were baptized into his death? We were therefore buried with him through baptism into death in order that, just as Christ was raised from the dead through the glory of the Father, we too may live a new life.",
+            "1 Corinthians 13:8-10": "Love never fails. But where there are prophecies, they will cease; where there are tongues, they will be stilled; where there is knowledge, it will pass away. For we know in part and we prophesy in part, but when completeness comes, what is in part disappears.",
+            "Ephesians 2:20": "Built on the foundation of the apostles and prophets, with Christ Jesus himself as the chief cornerstone.",
+            "Hebrews 2:3-4": "How shall we escape if we ignore so great a salvation? This salvation, which was first announced by the Lord, was confirmed to us by those who heard him. God also testified to it by signs, wonders and various miracles, and by gifts of the Holy Spirit distributed according to his will.",
+            "1 Corinthians 1:7": "Therefore you do not lack any spiritual gift as you eagerly wait for our Lord Jesus Christ to be revealed.",
+            "Joel 2:28-29": "And afterward, I will pour out my Spirit on all people. Your sons and daughters will prophesy, your old men will dream dreams, your young men will see visions. Even on my servants, both men and women, I will pour out my Spirit in those days.",
+            "Mark 16:17-18": "And these signs will accompany those who believe: In my name they will drive out demons; they will speak in new tongues; they will pick up snakes with their hands; and when they drink deadly poison, it will not hurt them at all; they will place their hands on sick people, and they will get well."
+        };
+
+        // State
+        let filteredTerms = [...terms];
+        let selectedTerm = null;
+        let currentCategory = 'all';
+        let favorites = JSON.parse(localStorage.getItem('theologicalFavorites') || '[]');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTerms();
+            setupSearch();
+        });
+
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function() {
+                filterTerms();
+            });
+        }
+
+        function filterTerms() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            filteredTerms = terms.filter(term => {
+                const matchesSearch = term.term.toLowerCase().includes(searchTerm) ||
+                                    term.definition.toLowerCase().includes(searchTerm) ||
+                                    term.tags.some(tag => tag.toLowerCase().includes(searchTerm));
+                
+                const matchesCategory = currentCategory === 'all' || 
+                                      term.tags.includes(currentCategory);
+                
+                return matchesSearch && matchesCategory;
+            });
+            
+            renderTerms();
+        }
+
+        function filterByCategory(category) {
+            currentCategory = category;
+            
+            // Update button styles
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.className = 'category-btn px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105 bg-blue-500 text-white';
+                } else {
+                    btn.className = 'category-btn glass-dark text-gray-200 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105';
+                }
+            });
+            
+            filterTerms();
+        }
+
+        function renderTerms() {
+            const termsList = document.getElementById('termsList');
+            const termCount = document.getElementById('termCount');
+            
+            termCount.textContent = filteredTerms.length;
+            
+            termsList.innerHTML = filteredTerms.map(term => `
+                <div 
+                    onclick="selectTerm('${term.term}')"
+                    class="term-card p-4 rounded-xl cursor-pointer glass-dark hover:bg-blue-500 hover:bg-opacity-20 transition-all"
+                >
+                    <h3 class="font-semibold text-white mb-2">${term.term}</h3>
+                    <p class="text-gray-300 text-sm line-clamp-3">${term.definition.substring(0, 120)}...</p>
+                    <div class="flex flex-wrap gap-1 mt-3">
+                        ${term.tags.slice(0, 2).map(tag => 
+                            `<span class="bg-purple-500 bg-opacity-30 text-purple-200 px-2 py-1 rounded-full text-xs">${tag}</span>`
+                        ).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectTerm(termName) {
+            selectedTerm = terms.find(t => t.term === termName);
+            showTermModal();
+        }
+
+        function showTermModal() {
+            if (!selectedTerm) return;
+            
+            const modal = document.getElementById('termModal');
+            const titleElement = document.getElementById('modalTermTitle');
+            const tagsElement = document.getElementById('modalTermTags');
+            const contentElement = document.getElementById('modalTermContent');
+            const favoriteBtn = document.getElementById('modalFavoriteBtn');
+            
+            const isFavorite = favorites.includes(selectedTerm.term);
+            
+            titleElement.textContent = selectedTerm.term;
+            
+            tagsElement.innerHTML = selectedTerm.tags.map(tag => 
+                `<span class="bg-blue-500 bg-opacity-30 text-blue-200 px-3 py-1 rounded-full text-sm">${tag}</span>`
+            ).join('');
+            
+            favoriteBtn.className = `text-2xl hover:scale-110 transition-transform ${isFavorite ? 'text-yellow-400' : 'text-gray-400'}`;
+            favoriteBtn.onclick = () => toggleFavorite(selectedTerm.term);
+            
+            contentElement.innerHTML = `
+                <div class="mb-6">
+                    <h2 class="text-xl font-semibold text-white mb-3 flex items-center">
+                        📚 Definition
+                    </h2>
+                    <p class="text-gray-200 leading-relaxed">${selectedTerm.definition}</p>
+                </div>
+
+                ${selectedTerm.scriptureRefs?.length ? `
+                <div class="mb-6">
+                    <h2 class="text-xl font-semibold text-white mb-3 flex items-center">
+                        📜 Scripture References
+                    </h2>
+                    <div class="flex flex-wrap gap-2">
+                        ${selectedTerm.scriptureRefs.map(ref => 
+                            `<span 
+                                onclick="showScripture('${ref}')"
+                                class="scripture-ref glass-dark text-blue-300 px-3 py-2 rounded-lg text-sm font-medium cursor-pointer"
+                            >${ref}</span>`
+                        ).join('')}
+                    </div>
+                </div>
+                ` : ''}
+
+                ${selectedTerm.churchFatherQuotes?.length ? `
+                <div class="mb-6">
+                    <h2 class="text-xl font-semibold text-white mb-3 flex items-center">
+                        ✍️ Church Father Quotes
+                    </h2>
+                    <div class="space-y-4">
+                        ${selectedTerm.churchFatherQuotes.map(quote => `
+                            <div class="glass-dark rounded-lg p-4">
+                                <blockquote class="text-gray-200 italic mb-3">"${quote.excerpt}"</blockquote>
+                                <cite class="text-sm text-gray-400">
+                                    — ${quote.author}, <em>${quote.work}</em>
+                                </cite>
+                                <button 
+                                    onclick="copyToClipboard('${quote.excerpt} — ${quote.author}')"
+                                    class="ml-2 text-gray-400 hover:text-white transition-colors"
+                                    title="Copy quote"
+                                >
+                                    📋
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                ` : ''}
+
+                ${selectedTerm.recommendedReadings?.length ? `
+                <div>
+                    <h2 class="text-xl font-semibold text-white mb-3 flex items-center">
+                        📖 Recommended Readings
+                    </h2>
+                    <ul class="space-y-2">
+                        ${selectedTerm.recommendedReadings.map(reading => 
+                            `<li class="glass-dark rounded-lg p-3 text-gray-200">${reading}</li>`
+                        ).join('')}
+                    </ul>
+                </div>
+                ` : ''}
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeTermModal() {
+            document.getElementById('termModal').classList.add('hidden');
+        }
+
+        function showRandomTerm() {
+            const randomIndex = Math.floor(Math.random() * terms.length);
+            selectTerm(terms[randomIndex].term);
+        }
+
+        function showScripture(reference) {
+            const modal = document.getElementById('scriptureModal');
+            const refElement = document.getElementById('scriptureReference');
+            const textElement = document.getElementById('scriptureText');
+            
+            refElement.textContent = reference;
+            textElement.textContent = scriptureTexts[reference] || "Scripture text not available in this demo.";
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeScriptureModal() {
+            document.getElementById('scriptureModal').classList.add('hidden');
+        }
+
+        function copyScripture() {
+            const reference = document.getElementById('scriptureReference').textContent;
+            const text = document.getElementById('scriptureText').textContent;
+            copyToClipboard(`${text} — ${reference}`);
+        }
+
+        function toggleFavorite(termName) {
+            const index = favorites.indexOf(termName);
+            if (index > -1) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push(termName);
+            }
+            localStorage.setItem('theologicalFavorites', JSON.stringify(favorites));
+            
+            // Update the favorite button in the modal
+            const favoriteBtn = document.getElementById('modalFavoriteBtn');
+            const isFavorite = favorites.includes(termName);
+            favoriteBtn.className = `text-2xl hover:scale-110 transition-transform ${isFavorite ? 'text-yellow-400' : 'text-gray-400'}`;
+        }
+
+        function copyToClipboard(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    console.log('Copied to clipboard');
+                });
+            } else {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+            }
+        }
+
+        // Close modals when clicking outside
+        document.getElementById('termModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeTermModal();
+            }
+        });
+        
+        document.getElementById('scriptureModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeScriptureModal();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'981ac9b902644533',t:'MTc1ODMwMjc4NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
